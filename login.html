@@ -1,0 +1,181 @@
+<html>
+
+<head>
+    <title>Login Page</title>
+
+    <!-- FontAwesome for eye icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            background-image: url('images/can.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: #f8f9fa;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 320px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .input-box {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: #0088ff;
+            box-shadow: 0 0 6px rgba(0, 136, 255, 0.4);
+        }
+
+        /* Password wrapper with eye icon */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding: 12px;
+            padding-right: 40px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .password-wrapper input:focus {
+            border-color: #0088ff;
+            box-shadow: 0 0 6px rgba(0, 136, 255, 0.4);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #555;
+            font-size: 18px;
+            opacity: 0.6;
+        }
+
+        .password-toggle:hover {
+            opacity: 1;
+        }
+
+        .login-btn {
+            background-color: #0088ff;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .signup-link {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #0088ff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .signup-link:hover {
+            color: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div>CANTEEN PRE-ORDER SYSTEM</div>
+
+        <form method="post" action="login.php">
+            <input type="text" placeholder="Username" name="uname" class="input-box" required>
+
+            <!-- Password input with eye icon -->
+            <div class="password-wrapper">
+                <input type="password" id="password" name="pwd" placeholder="Enter Password" required>
+                <i class="fa-regular fa-eye password-toggle" onclick="togglePassword()"></i>
+            </div>
+
+            <br>
+
+            <input type="submit" name="btn" value="LOGIN" class="login-btn"><br><br>
+
+            <a href="loginteacher.html" class="teacher-link">Login as Teaching Staff</a><br>
+            <a href="signup.html" class="signup-link">Not a member yet? Sign up</a>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pwd = document.getElementById("password");
+            const icon = document.querySelector(".password-toggle");
+
+            if (pwd.type === "password") {
+                pwd.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                pwd.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    </script>
+
+</body>
+
+</html>
